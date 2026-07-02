@@ -1,0 +1,37 @@
+{
+  "taxYear": 2025,
+  "templateId": "IRS-1040-2025",
+  "taxpayer": {
+    "identity": {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "ssn": "999887777"
+    },
+    "filingStatus": "SINGLE",
+    "dependents": [
+      {
+        "firstName": "Alex",
+        "lastName": "Doe",
+        "ssn": "111223333",
+        "relationship": "CHILD"
+      },
+      {
+        "firstName": "Sam",
+        "lastName": "Doe",
+        "ssn": "222334444",
+        "relationship": "CHILD"
+      }
+    ],
+    "financials": {
+      "income": {
+        "w2WagesTotal": 85000.00
+      },
+      "liabilities": {
+        "totalTax": 12450.75
+      }
+    },
+    "filingMetadata": {
+      "signatureDate": "2026-04-15"
+    }
+  }
+}

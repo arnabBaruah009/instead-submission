@@ -1,0 +1,144 @@
+{
+  "formVersion": "1.0.0",
+  "templateId": "IRS-1040-2025",
+  "metadata": {
+    "formTitle": "U.S. Individual Income Tax Return",
+    "taxYear": 2025,
+    "sourcePdfUrl": "https://irs.gov/pub/irs-pdf/f1040.pdf",
+    "pages": [
+      {
+        "pageIndex": 1,
+        "dimensions": { "width": 612, "height": 792, "unit": "pt" }
+      },
+      {
+        "pageIndex": 2,
+        "dimensions": { "width": 612, "height": 792, "unit": "pt" }
+      }
+    ],
+    "coordinateSystem": {
+      "origin": "TOP_LEFT",
+      "unit": "POINT"
+    }
+  },
+  "fields": [
+    {
+      "fieldId": "page1_primary_first_name",
+      "description": "Your first name and middle initial",
+      "pageIndex": 1,
+      "boundingBox": { "x": 36.0, "y": 680.5, "width": 180.0, "height": 12.0 },
+      "dataPath": "$.taxpayer.identity.firstName",
+      "renderer": {
+        "type": "TEXT",
+        "properties": {
+          "fontFamily": "Helvetica",
+          "fontSize": 9,
+          "alignment": "LEFT",
+          "transform": "UPPERCASE",
+          "overflowStrategy": "SCALE_DOWN"
+        }
+      }
+    },
+    {
+      "fieldId": "page1_primary_ssn",
+      "description": "Your social security number",
+      "pageIndex": 1,
+      "boundingBox": { "x": 420.0, "y": 680.5, "width": 140.0, "height": 12.0 },
+      "dataPath": "$.taxpayer.identity.ssn",
+      "renderer": {
+        "type": "CHARACTER_GRID",
+        "properties": {
+          "fontFamily": "Helvetica-Bold",
+          "fontSize": 10,
+          "cellCount": 9,
+          "cellWidthSpacing": 12.5,
+          "stripCharacters": "-"
+        }
+      }
+    },
+    {
+      "fieldId": "page1_filing_status_single",
+      "description": "Filing Status: Single Checkbox",
+      "pageIndex": 1,
+      "boundingBox": { "x": 42.0, "y": 610.0, "width": 10.0, "height": 10.0 },
+      "dataPath": "$.taxpayer.filingStatus",
+      "renderer": {
+        "type": "CHECKBOX",
+        "properties": {
+          "triggerValue": "SINGLE",
+          "markCharacter": "X",
+          "fontSize": 10
+        }
+      }
+    },
+    {
+      "fieldId": "page1_dependents_overflow",
+      "description": "Check if more than four dependents",
+      "pageIndex": 1,
+      "boundingBox": { "x": 35.0, "y": 420.0, "width": 10.0, "height": 10.0 },
+      "dataPath": "$.taxpayer.dependents",
+      "renderer": {
+        "type": "COMPUTED_CHECKBOX",
+        "properties": {
+          "evaluationType": "ARRAY_LENGTH",
+          "expression":"length($.taxpayer.dependents) > 4",
+          "operator": "GREATER_THAN",
+          "thresholdValue": 4,
+          "markCharacter": "X",
+          "fontSize": 10
+        }
+      }
+    },
+    {
+      "fieldId": "page1_line_1a_wages",
+      "description": "Line 1a: Total W-2 Wages",
+      "pageIndex": 1,
+      "boundingBox": { "x": 490.0, "y": 485.0, "width": 95.0, "height": 11.0 },
+      "dataPath": "$.taxpayer.financials.income.w2WagesTotal",
+      "renderer": {
+        "type": "CURRENCY",
+        "properties": {
+          "fontFamily": "Helvetica",
+          "fontSize": 9,
+          "alignment": "RIGHT",
+          "showDecimal": true,
+          "showCurrencySymbol": false,
+          "fallbackValue": ""
+        }
+      }
+    },
+    {
+      "fieldId": "page2_line_24_total_tax",
+      "description": "Line 24: Total Tax",
+      "pageIndex": 2,
+      "boundingBox": { "x": 490.0, "y": 550.0, "width": 95.0, "height": 11.0 },
+      "dataPath": "$.taxpayer.financials.liabilities.totalTax",
+      "renderer": {
+        "type": "CURRENCY",
+        "properties": {
+          "fontFamily": "Helvetica-Bold",
+          "fontSize": 9,
+          "alignment": "RIGHT",
+          "showDecimal": true,
+          "showCurrencySymbol": false,
+          "fallbackValue": ""
+        }
+      }
+    },
+    {
+      "fieldId": "page2_signature_date",
+      "description": "Sign Here: Date",
+      "pageIndex": 2,
+      "boundingBox": { "x": 240.0, "y": 120.0, "width": 75.0, "height": 11.0 },
+      "dataPath": "$.taxpayer.filingMetadata.signatureDate",
+      "renderer": {
+        "type": "DATE",
+        "properties": {
+          "fontFamily": "Helvetica",
+          "fontSize": 9,
+          "inputFormat": "YYYY-MM-DD",
+          "outputFormat": "MM/DD/YYYY"
+        }
+      }
+    }
+  ]
+}

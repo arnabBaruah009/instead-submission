@@ -1,0 +1,15 @@
+{
+  "templateId": "IRS-W2-2026",
+  "metadata": {
+    "formTitle": "W-2",
+    "taxYear": 2026,
+    "sourcePdfUrl": "https://irs.gov/pub/irs-pdf/w2.pdf",
+    "pages": [
+      {
+        "pageIndex": 1,
+        "dimensions": { "width": 612, "height": 792, "unit": "pt" }
+      }
+    ]
+  },
+  "fields": []
+}
